@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dummy Payment Gateway</title>
+</head>
+<body>
+
+  <h2>Make Payment</h2>
+
+  <input id="orderId" placeholder="Order ID" /><br><br>
+  <input id="amount" placeholder="Amount" type="number" /><br><br>
+  <input id="currency" placeholder="Currency" value="INR" /><br><br>
+  <input id="idemKey" placeholder="Idempotency Key" /><br><br>
+
+  <button onclick="makePayment()">Pay</button>
+
+  <pre id="response"></pre>
+
+<script>
+  function makePayment() {
+    fetch("http://127.0.0.1:8000/api/payments/", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        order_id: document.getElementById("orderId").value,
+        amount: Number(document.getElementById("amount").value),
+        currency: document.getElementById("currency").value,
+        idempotency_key: document.getElementById("idemKey").value
+      })
+    })
+    .then(response => response.json())
+    .then(data => {
+      document.getElementById("response").innerText =
+        JSON.stringify(data, null, 2);
+    })
+    .catch(error => {
+      document.getElementById("response").innerText =
+        "ERROR: " + error;
+    });
+  }
+</script>
+
+
+</body>
+</html>
